@@ -2,7 +2,7 @@ import { BRAND, waLink } from '../config';
 import { PLANS } from '../data';
 import { Breadcrumbs } from '../components/Layout';
 
-const UPDATED = '4 de octubre de 2026';
+const UPDATED = '12 de octubre de 2026';
 
 export default function Terminos() {
   const rest = 100 - BRAND.depositPercent;
@@ -15,7 +15,7 @@ export default function Terminos() {
           <p className="legal__date">Vigentes desde el {UPDATED}</p>
 
           <p>
-            Estas son las reglas para contratar los servicios y comprar las plantillas de {BRAND.name}. Están escritas para que se
+            Estas son las reglas para contratar los servicios de {BRAND.name}. Están escritas para que se
             entiendan sin abogado. Si algo no está claro, pregúntanos antes de pagar.
           </p>
 
@@ -29,6 +29,7 @@ export default function Terminos() {
           <h2 id="cotizacion">2. Precios y propuesta</h2>
           <ul>
             <li>Los precios de la página son <strong>"desde"</strong>, en pesos colombianos: son una referencia, no una oferta cerrada.</li>
+            <li>Los precios publicados hoy son <strong>de lanzamiento</strong> y aplican a los primeros 3 clientes. Si ya recibiste una propuesta por escrito, se respeta el precio de esa propuesta aunque los precios de la página cambien después.</li>
             <li>Antes de empezar te enviamos por escrito una <strong>propuesta</strong> con el alcance, el precio final y la fecha de entrega. El trabajo empieza cuando la aceptas y pagas el anticipo.</li>
             <li>Lo que no esté en la propuesta no está incluido. Si quieres agregar algo después, lo cotizamos aparte antes de hacerlo.</li>
             <li>El dominio y el hosting se pagan aparte y quedan a tu nombre.</li>
@@ -83,15 +84,7 @@ export default function Terminos() {
             <li>Cuando haya reembolso, lo hacemos en máximo 30 días calendario.</li>
           </ul>
 
-          <h2 id="plantillas">8. Plantillas para Canva</h2>
-          <ul>
-            <li>Te enviamos un enlace que crea una copia editable en tu cuenta de Canva. Cada kit cuesta desde $50.000; el valor exacto se confirma por WhatsApp antes de pagar.</li>
-            <li><strong>Licencia:</strong> puedes usar y modificar las plantillas para tu propio negocio, sin límite de publicaciones. No puedes revenderlas, compartirlas ni publicarlas como plantillas.</li>
-            <li>Si el enlace no funciona o una plantilla tiene un defecto, la corregimos o te devolvemos el dinero.</li>
-            <li>Como es un archivo digital que no se puede devolver una vez entregado, el retracto aplica mientras no te hayamos enviado el enlace.</li>
-          </ul>
-
-          <h2 id="apps">8b. Apps y micro apps</h2>
+          <h2 id="apps">8. Apps y micro apps</h2>
           <ul>
             <li><strong>Entrega:</strong> una app instalable desde el navegador (se agrega a la pantalla de inicio del celular). Publicarla en Google Play o App Store se cotiza aparte.</li>
             <li><strong>Cuentas y costos de terceros:</strong> el servidor, la base de datos, el dominio y las cuentas de desarrollador de las tiendas quedan a tu nombre y los pagas tú. Te decimos cuánto cuestan en la propuesta, antes de empezar.</li>
@@ -122,7 +115,7 @@ export default function Terminos() {
           <h2 id="creditos">11. Créditos y licencias de este sitio</h2>
           <ul>
             <li>Tipografías Unbounded y Manrope: SIL Open Font License 1.1.</li>
-            <li>Las plantillas de muestra usan las tipografías Bebas Neue, DM Serif Display, Montserrat, Playfair Display y Poppins (SIL Open Font License 1.1) e íconos de Font Awesome Free (licencia CC BY 4.0, de Fonticons, Inc.).</li>
+            <li>Las piezas de diseño de muestra usan las tipografías Bebas Neue, DM Serif Display, Montserrat, Playfair Display y Poppins (SIL Open Font License 1.1) e íconos de Font Awesome Free (licencia CC BY 4.0, de Fonticons, Inc.).</li>
             <li>Las ilustraciones, piezas de muestra e íconos del sitio son diseño propio de {BRAND.name}. No usamos fotos de terceros. Los logotipos de WhatsApp, Facebook e Instagram son marcas de Meta Platforms y se usan solo para indicar el canal de contacto.</li>
           </ul>
 

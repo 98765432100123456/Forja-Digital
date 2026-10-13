@@ -2,12 +2,9 @@
 
 // Imágenes (se importan para que Vite las optimice y les ponga hash)
 const imgs = import.meta.glob('./assets/portfolio/*.webp', { eager: true, import: 'default' }) as Record<string, string>;
-const kitImgs = import.meta.glob('./assets/kits/*.webp', { eager: true, import: 'default' }) as Record<string, string>;
 export const img = (name: string) => imgs[`./assets/portfolio/${name}.webp`];
-export const kitImg = (name: string) => kitImgs[`./assets/kits/${name}.webp`];
 // Versiones reducidas (sufijo -s): el navegador elige la que necesita según el ancho real en pantalla (srcset).
 export const imgSet = (name: string) => `${imgs[`./assets/portfolio/${name}-s.webp`]} 360w, ${img(name)} 720w`;
-export const kitSet = (name: string) => `${kitImgs[`./assets/kits/${name}-s.webp`]} 450w, ${kitImg(name)} 900w`;
 
 export type Niche = 'belleza' | 'restaurante' | 'inmobiliaria' | 'emprendedores';
 
@@ -94,7 +91,7 @@ export const WORKS: Work[] = [
 export const SERVICES = [
   {
     title: 'Diseño para redes',
-    text: 'Posts, historias, menús, listas de precios y tarjetas de fidelidad con tus colores, editables en Canva.',
+    text: 'Posts, historias, menús, listas de precios y tarjetas de fidelidad hechos a la medida, con tus colores y tu forma de hablar.',
     includes: ['Identidad visual', 'Textos con tu forma de hablar', 'Archivos listos para publicar'],
   },
   {
@@ -114,7 +111,15 @@ export const SERVICES = [
   },
 ];
 
-// ===== Apps y micro apps (precios y tiempos aprobados por Juanes el 4 oct 2026) =====
+// ===== Precios de lanzamiento =====
+// Etapa 1 aprobada por Juanes el 12 oct 2026: precio para los primeros 3 clientes, a cambio de testimonio.
+// Se pasa a la etapa 2 cuando haya 3 proyectos entregados con testimonio (ver docs/memoria/decisiones.md).
+export const LAUNCH = {
+  label: 'Precio de lanzamiento',
+  note: 'Precio de lanzamiento para los primeros 3 clientes. Después de esos proyectos, los precios suben.',
+};
+
+// ===== Apps y micro apps (tiempos aprobados el 4 oct 2026; precios de lanzamiento del 12 oct 2026) =====
 export const APP_OFFERS = [
   {
     id: 'micro',
@@ -191,7 +196,7 @@ export const PLANS = [
   },
   {
     name: 'Web de negocio',
-    price: '$700.000',
+    price: '$900.000',
     time: 'Lista en 2 a 4 semanas',
     desc: 'Tu sitio completo para generar confianza, preparado para que Google lo lea bien.',
     features: ['3 a 5 secciones', 'Mapa y datos de contacto', 'SEO básico', '2 rondas de cambios'],
@@ -199,14 +204,14 @@ export const PLANS = [
   },
   {
     name: 'Catálogo',
-    price: '$1.000.000',
+    price: '$1.300.000',
     time: 'El tiempo depende del tamaño del catálogo',
     desc: 'Tus productos en línea y los pedidos directo a tu WhatsApp.',
     features: ['Catálogo de productos', 'Pedido por WhatsApp', 'Base de datos de productos', 'Panel para cambiar precios'],
   },
   {
     name: 'Acompañamiento',
-    price: '$60.000',
+    price: '$120.000',
     period: 'al mes',
     time: 'Empieza cuando tu web esté publicada',
     desc: 'Para que tu web siga funcionando, segura y al día.',
@@ -214,22 +219,11 @@ export const PLANS = [
   },
 ];
 
-// ===== Plantillas =====
-/** Precio de referencia de cada kit (aprobado por Juanes el 4 oct 2026). */
-export const KIT_PRICE = 'Desde $50.000';
-
-export const KITS = [
-  { id: 'belleza', title: 'Kit para salones de belleza', text: 'Uñas, pestañas, cejas y spa.' },
-  { id: 'restaurante', title: 'Kit para restaurantes', text: 'Menú, promociones y tarjeta de sellos.' },
-  { id: 'inmobiliaria', title: 'Kit para inmobiliarias', text: 'Fichas de inmuebles y servicios.' },
-  { id: 'emprendedores', title: 'Kit para emprendedores', text: 'Catálogo, lanzamientos y descuentos.' },
-];
-
 // ===== Preguntas frecuentes =====
 export const FAQ = [
   {
     q: '¿Usan inteligencia artificial?',
-    a: 'Sí, como herramienta, igual que usamos Canva o un editor de código. Pero cada diseño, texto y línea de código lo pensamos, revisamos y ajustamos nosotros para tu negocio.',
+    a: 'Sí, como herramienta, igual que usamos un editor de diseño o de código. Pero cada diseño, texto y línea de código lo pensamos, revisamos y ajustamos nosotros para tu negocio.',
   },
   {
     q: '¿Cuánto se demora una página web?',
@@ -246,10 +240,6 @@ export const FAQ = [
   {
     q: '¿Cómo protegen mi página y mis datos?',
     a: 'Con HTTPS, cabeceras de seguridad, copias de seguridad, contraseñas fuertes y accesos por roles. No compartimos tus datos ni los de tus clientes.',
-  },
-  {
-    q: '¿Cómo funcionan las plantillas de Canva?',
-    a: 'Te enviamos un enlace que crea una copia editable en tu cuenta de Canva (sirve la gratuita). Cambias textos, colores y fotos, y publicas.',
   },
 ];
 

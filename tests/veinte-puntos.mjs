@@ -4,8 +4,8 @@
 import { chromium } from 'playwright';
 import { BASE, ok, done } from './lib.mjs';
 
-const PAGES = ['/', '/paginas-web', '/diseno-para-redes', '/bases-de-datos', '/seguridad-y-soporte', '/apps', '/plantillas-canva', '/cookies', '/reembolsos', '/privacidad', '/terminos', '/gracias', '/404'];
-const SERVICIOS = ['/paginas-web', '/diseno-para-redes', '/bases-de-datos', '/seguridad-y-soporte', '/apps', '/plantillas-canva'];
+const PAGES = ['/', '/paginas-web', '/diseno-para-redes', '/bases-de-datos', '/seguridad-y-soporte', '/apps', '/cookies', '/reembolsos', '/privacidad', '/terminos', '/gracias', '/404'];
+const SERVICIOS = ['/paginas-web', '/diseno-para-redes', '/bases-de-datos', '/seguridad-y-soporte', '/apps'];
 const get = async (u) => { const r = await fetch(BASE + u); return { s: r.status, t: await r.text() }; };
 
 // 1 y 2: título y descripción únicos en cada página

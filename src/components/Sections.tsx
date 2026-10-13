@@ -1,5 +1,5 @@
 import { BRAND, waLink } from '../config';
-import { APP_OFFERS, COMPARISON, FAQ, KITS, KIT_PRICE, PLANS, PROCESS, SERVICES, kitImg, kitSet } from '../data';
+import { APP_OFFERS, COMPARISON, FAQ, LAUNCH, PLANS, PROCESS, SERVICES } from '../data';
 import { IconCheck } from './Icons';
 
 export function Services() {
@@ -94,7 +94,7 @@ export function Pricing() {
       <div className="container">
         <header className="section__head">
           <h2>Planes y precios</h2>
-          <p>Precios de referencia en pesos colombianos. El dominio y el hosting se pagan aparte y quedan a tu nombre.</p>
+          <p>{LAUNCH.note} Precios de referencia en pesos colombianos; el dominio y el hosting se pagan aparte y quedan a tu nombre.</p>
         </header>
         <div className="plans">
           {PLANS.map((p) => (
@@ -103,6 +103,7 @@ export function Pricing() {
                 <h3>{p.name}</h3>
                 {p.featured && <span className="plan__badge">Recomendado</span>}
               </div>
+              <p className="plan__launch">{LAUNCH.label}</p>
               <p className="plan__price">
                 <span className="plan__from">desde</span>
                 <span className="plan__amount">{p.price}</span>
@@ -127,31 +128,6 @@ export function Pricing() {
           ¿Necesitas una app? Mira las <a className="link" href="/apps">apps y micro apps</a>. ¿Algo distinto, como un sistema a la medida o una base de datos?{' '}
           <a href={waLink(`Hola ${BRAND.name}, necesito un proyecto a la medida`)} target="_blank" rel="noopener noreferrer">Cuéntanos y lo cotizamos</a>.
         </p>
-      </div>
-    </section>
-  );
-}
-
-export function Templates() {
-  return (
-    <section id="plantillas" className="section section--alt">
-      <div className="container">
-        <header className="section__head">
-          <h2>Plantillas listas para Canva</h2>
-          <p>Kits de 10 diseños: 6 posts y 4 historias, en español o inglés. Cambias textos, colores y fotos, y publicas. {KIT_PRICE} por kit.</p>
-        </header>
-        <div className="kits">
-          {KITS.map((k) => (
-            <article key={k.id} className="kit">
-              <img src={kitImg(k.id)} srcSet={kitSet(k.id)} sizes="(min-width: 1100px) 280px, (min-width: 600px) 45vw, 90vw" alt={`Vista previa del ${k.title.toLowerCase()}: 6 posts y 4 historias`} width="900" height="900" loading="lazy" decoding="async" />
-              <h3>{k.title}</h3>
-              <p>{k.text}</p>
-              <p className="kit__price">{KIT_PRICE}</p>
-              <a className="link" href={waLink(`Hola ${BRAND.name}, quiero el ${k.title}`)} target="_blank" rel="noopener noreferrer" aria-label={`Pedir este kit: ${k.title}`}>Pedir este kit</a>
-            </article>
-          ))}
-        </div>
-        <p className="aside">Cómo se compran, qué incluyen y la licencia de uso: <a href="/plantillas-canva">ver la página de plantillas</a>.</p>
       </div>
     </section>
   );

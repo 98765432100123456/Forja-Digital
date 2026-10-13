@@ -1,7 +1,7 @@
 import { BRAND, waLink } from '../config';
 import { Breadcrumbs } from '../components/Layout';
 
-const UPDATED = '4 de octubre de 2026';
+const UPDATED = '12 de octubre de 2026';
 
 export default function Reembolsos() {
   const rest = 100 - BRAND.depositPercent;
@@ -21,7 +21,6 @@ export default function Reembolsos() {
           <h2 id="pagos">1. Cómo se paga</h2>
           <ul>
             <li><strong>Proyectos (páginas, apps, diseño, bases de datos):</strong> {BRAND.depositPercent} % de anticipo para empezar y {rest} % al entregar.</li>
-            <li><strong>Plantillas para Canva:</strong> pago completo antes de enviar el enlace.</li>
             <li><strong>Acompañamiento mensual:</strong> mes a mes, por adelantado.</li>
             <li><strong>Medios de pago:</strong> {BRAND.paymentMethods.join(', ')}. {BRAND.taxNote}</li>
           </ul>
@@ -29,8 +28,7 @@ export default function Reembolsos() {
           <h2 id="retracto">2. Derecho de retracto (5 días hábiles)</h2>
           <p>
             Como contratas a distancia, tienes 5 días hábiles para retractarte sin dar explicaciones. No aplica a servicios que ya
-            empezaron con tu acuerdo ni a trabajos hechos según tus especificaciones (artículo 47 de la Ley 1480). En las plantillas,
-            aplica mientras no te hayamos enviado el enlace.
+            empezaron con tu acuerdo ni a trabajos hechos según tus especificaciones (artículo 47 de la Ley 1480).
           </p>
 
           <h2 id="cuando">3. Cuándo devolvemos el dinero</h2>
@@ -41,7 +39,6 @@ export default function Reembolsos() {
                 <tr><th scope="row">Cancelas un proyecto antes de que empecemos</th><td data-label="Qué pasa">Te devolvemos el anticipo completo.</td></tr>
                 <tr><th scope="row">Cancelas un proyecto ya empezado</th><td data-label="Qué pasa">El anticipo cubre lo hecho hasta ese momento y te entregamos lo avanzado.</td></tr>
                 <tr><th scope="row">Lo entregado no funciona como se acordó</th><td data-label="Qué pasa">Lo corregimos sin costo (garantía legal). Si no podemos corregirlo, te devolvemos lo pagado por esa parte.</td></tr>
-                <tr><th scope="row">Plantilla con defecto o enlace que no abre</th><td data-label="Qué pasa">La corregimos o te devolvemos el dinero.</td></tr>
                 <tr><th scope="row">Cancelas el acompañamiento mensual</th><td data-label="Qué pasa">Sin permanencia: no se cobra el mes siguiente. El mes ya pagado no se devuelve.</td></tr>
                 <tr><th scope="row">Cambias de opinión sobre algo ya entregado y que funciona</th><td data-label="Qué pasa">No hay reembolso, salvo el retracto del punto 2 cuando aplique.</td></tr>
               </tbody>

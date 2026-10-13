@@ -1,5 +1,5 @@
 import { BRAND, waLink } from '../config';
-import { APP_BASICS, APP_FAQ, APP_OFFERS, APP_STEPS } from '../data';
+import { APP_BASICS, APP_FAQ, APP_OFFERS, APP_STEPS, LAUNCH } from '../data';
 import { Breadcrumbs } from '../components/Layout';
 import { IconCheck, IconWhatsApp } from '../components/Icons';
 
@@ -37,6 +37,7 @@ export default function Apps() {
                   <h2 className="plan__name">{o.name}</h2>
                   {i === 0 && <span className="plan__badge">Para empezar</span>}
                 </div>
+                <p className="plan__launch">{LAUNCH.label}</p>
                 <p className="plan__price">
                   <span className="plan__from">desde</span>
                   <span className="plan__amount">{o.price}</span>

@@ -60,7 +60,12 @@
     },
     {
       "source": "/plantillas",
-      "destination": "/plantillas-canva",
+      "destination": "/diseno-para-redes",
+      "statusCode": 301
+    },
+    {
+      "source": "/plantillas-canva",
+      "destination": "/diseno-para-redes",
       "statusCode": 301
     },
     {

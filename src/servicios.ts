@@ -1,7 +1,7 @@
 // Una página por servicio (video de @luisalvarezweb, "20 cosas que reviso cuando una web no trae clientes", punto 4).
 // Todo el contenido sale de datos ya aprobados por Juanes (planes, precios, preguntas frecuentes y términos).
 // Regla: no se inventan precios. Donde no hay un precio aprobado, se dice que se cotiza.
-import { APP_OFFERS, FAQ, KIT_PRICE, PLANS } from './data';
+import { APP_OFFERS, FAQ, PLANS } from './data';
 
 export type ServiceId = 'paginas-web' | 'diseno-para-redes' | 'bases-de-datos' | 'seguridad-y-soporte';
 
@@ -68,31 +68,31 @@ export const SERVICE_PAGES: ServicePage[] = [
     id: 'diseno-para-redes',
     path: '/diseno-para-redes',
     name: 'Diseño para redes',
-    title: 'Diseño para redes sociales y plantillas de Canva',
-    lead: 'Posts, historias, menús, listas de precios y tarjetas de fidelidad con tus colores y tu forma de hablar, editables en Canva.',
+    title: 'Diseño para redes sociales a la medida',
+    lead: 'Posts, historias, menús, listas de precios y tarjetas de fidelidad hechos para tu negocio, con tus colores y tu forma de hablar.',
     specs: [
-      { k: 'Kits de plantillas', v: `${KIT_PRICE.toLowerCase()}¹` },
-      { k: 'A la medida', v: 'Se cotiza según la cantidad de piezas' },
-      { k: 'Formato', v: 'Editable en Canva (sirve la cuenta gratuita)' },
+      { k: 'Precio', v: 'Se cotiza según la cantidad de piezas' },
+      { k: 'Entrega', v: 'Archivos listos para publicar' },
+      { k: 'Formato', v: 'Tamaños para posts e historias' },
     ],
     cta: { label: 'Cotizar mi diseño', message: 'quiero cotizar diseño para redes' },
     includes: [
       { t: 'Identidad visual', d: 'Colores y tipografías propias para que tus publicaciones se reconozcan.' },
       { t: 'Textos con tu forma de hablar', d: 'Escritos para tu cliente, no frases genéricas.' },
       { t: 'Listo para publicar', d: 'Tamaños para posts e historias, con los archivos listos para subir.' },
-      { t: 'Editable', d: 'Te queda la copia en tu cuenta de Canva para cambiar textos, fotos y precios.' },
+      { t: 'Coherente con tu web', d: 'La misma identidad en tus redes, tu página y tus mensajes de WhatsApp.' },
     ],
     sample: 'piezas',
     sampleTitle: 'Piezas de muestra',
     sampleText: 'Proyectos demostrativos para cuatro tipos de negocio. No son trabajos de clientes reales.',
     faq: [
-      faq('¿Cómo funcionan las plantillas de Canva?'),
-      { q: '¿Qué diferencia hay entre un kit y un diseño a la medida?', a: 'El kit trae 10 diseños listos para tu tipo de negocio (6 posts y 4 historias) que tú editas. En el diseño a la medida creamos las piezas con tu identidad y tus textos.' },
+      { q: '¿Venden plantillas listas?', a: 'No. Cada pieza se diseña para tu negocio, con tu identidad y tus textos. Por eso no se parece a lo que usa cualquier otro negocio.' },
+      { q: '¿Cuántas piezas necesito?', a: 'Depende de cuánto publicas. Lo definimos en la propuesta, con el precio por escrito antes de empezar.' },
       faq('¿Usan inteligencia artificial?'),
     ],
     related: [
-      { label: 'Ver los kits de plantillas', href: '/plantillas-canva' },
       { label: 'Ver trabajos de muestra', href: '/#trabajos' },
+      { label: 'Páginas web', href: '/paginas-web' },
     ],
   },
   {

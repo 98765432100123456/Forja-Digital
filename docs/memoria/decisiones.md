@@ -255,3 +255,12 @@ Cada decisión importante, con su evidencia. Ninguna tiene todavía un resultado
   - `whatsapp.md` con los mensajes automáticos.
   - `tests/veinte-puntos.mjs`.
 - **Validación:** `npm test`, 364 comprobaciones en verde (6 suites). Lighthouse móvil: inicio 98/100/100/100 (LCP 2,0 s) y /paginas-web 98/100/100/100 (LCP 1,9 s). Se quitó la opacidad de la animación de entrada: Lighthouse medía el texto a medio aparecer y marcaba un contraste insuficiente.
+### D26 · Fuera las plantillas de Canva y precios de lanzamiento por etapas (12 oct 2026)
+- **Problema:** las plantillas son fáciles de copiar ("en cierta forma todo el mundo lo puede hacer", Juanes) y dispersaban la oferta; los precios estaban muy por debajo del mercado de Bogotá.
+- **Evidencia:** rechazo en Canva Creators (observado); una agencia de Bogotá publica landing de $1.500.000 a $3.000.000 y web corporativa de $4.000.000 a $8.000.000 (observado, fuente con interés en precios altos); cero clientes y cero testimonios hoy (observado).
+- **Decisión de Juanes:** quitar plantillas y kits del sitio, enfocar en Colombia y en español, y subir precios por etapas ligadas a pruebas reales, no saltar de una vez al nivel de agencia.
+- **Cambio:** etapa 1 (primeros 3 clientes, a cambio de testimonio): landing $400.000, web de negocio $900.000, catálogo $1.300.000 (**pendiente de confirmar por Juanes**: no estaba en la tabla aprobada), micro app $800.000, app $2.500.000, acompañamiento $120.000/mes. Se muestra como "Precio de lanzamiento". /plantillas y /plantillas-canva redirigen a /diseno-para-redes.
+- **Etapa 2 (referencia, no publicada):** landing $1.200.000, web $2.200.000, micro app $1.800.000, app $5.000.000, acompañamiento $180.000. Se pasa cuando haya 3 proyectos entregados con testimonio.
+- **Métrica:** primeros 3 clientes cerrados; proporción de "muy caro" frente a "sí" en las cotizaciones.
+- **Resultado:** pendiente.
+

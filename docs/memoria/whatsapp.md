@@ -12,7 +12,7 @@ Se envía la primera vez que alguien escribe, o si lleva 14 días sin escribir.
 > ¡Hola! Gracias por escribir a Forja Digital. 👋
 > Ya recibimos tu mensaje. Te responde Juan, la misma persona que hace el trabajo, en menos de 24 horas (lunes a sábado, 8:00 a.m. a 7:00 p.m.).
 > Para cotizar más rápido, cuéntanos:
-> 1. Qué necesitas: página web, app, diseño para redes, base de datos o plantillas.
+> 1. Qué necesitas: página web, app, diseño para redes o base de datos.
 > 2. A qué se dedica tu negocio.
 > 3. Si tienes logo, fotos o una página de ejemplo que te guste.
 > Precios de referencia: forja-digital-mlid.vercel.app/#planes
@@ -25,7 +25,7 @@ Configurar "Fuera del horario de atención". Horario: lunes a sábado, de 8:00 a
 ## 3. Respuestas rápidas (atajos)
 | Atajo | Mensaje |
 |---|---|
-| `/precios` | Páginas web desde $400.000, micro apps desde $800.000, apps desde $2.500.000, kits de plantillas desde $50.000 y acompañamiento desde $60.000 al mes. El precio final queda por escrito en la propuesta. No se cobra IVA. |
+| `/precios` | Precios de lanzamiento para los primeros 3 clientes: landing desde $400.000, web de negocio desde $900.000, catálogo desde $1.300.000, micro apps desde $800.000, apps desde $2.500.000 y acompañamiento desde $120.000 al mes. El precio final queda por escrito en la propuesta. No se cobra IVA. |
 | `/pago` | Se paga 50 % de anticipo para empezar y 50 % al entregar, por Nequi, Daviplata, transferencia bancaria o Bre-B (llaves). |
 | `/tiempos` | Una landing está lista en 1 a 2 semanas, una web de negocio en 2 a 4, una micro app en 2 a 4 y una app en 6 a 10, contando desde el anticipo y tus contenidos. |
 | `/datos` | Usamos tus datos solo para responderte y cotizar. Política: forja-digital-mlid.vercel.app/privacidad |

@@ -13,7 +13,6 @@ export default defineConfig({
         privacidad: resolve(import.meta.dirname, 'privacidad.html'),
         notfound: resolve(import.meta.dirname, '404.html'),
         terminos: resolve(import.meta.dirname, 'terminos.html'),
-        plantillas: resolve(import.meta.dirname, 'plantillas-canva.html'),
         apps: resolve(import.meta.dirname, 'apps.html'),
         reembolsos: resolve(import.meta.dirname, 'reembolsos.html'),
         cookies: resolve(import.meta.dirname, 'cookies.html'),

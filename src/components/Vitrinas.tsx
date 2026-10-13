@@ -1,5 +1,5 @@
 import { BRAND, waLink } from '../config';
-import { APP_OFFERS, KIT_PRICE, PLANS, img, imgSet, kitImg, kitSet } from '../data';
+import { APP_OFFERS, PLANS, img, imgSet } from '../data';
 import { LaptopSite, Lock } from './Hero';
 import { IconWhatsApp } from './Icons';
 
@@ -107,23 +107,22 @@ export default function Vitrinas() {
         </div>
       </section>
 
-      {/* 3. Canva y redes: una tira de piezas reales que cruza la pantalla */}
-      <section data-seccion="diseno" className="strip" aria-labelledby="v-canva">
+      {/* 3. Diseño para redes: una tira de piezas que cruza la pantalla */}
+      <section data-seccion="diseno" className="strip" aria-labelledby="v-diseno">
         <div className="container strip__head">
           <div>
-            <p className="feat__index"><span>03</span>Diseño y plantillas</p>
-            <h3 id="v-canva" className="feat__title">Publica como una marca grande.</h3>
+            <p className="feat__index"><span>03</span>Diseño para redes</p>
+            <h3 id="v-diseno" className="feat__title">Publica como una marca grande.</h3>
           </div>
           <div className="strip__offers">
             <div>
-              <h4>Plantillas para Canva</h4>
-              <p>Kits de 10 diseños editables, {KIT_PRICE.toLowerCase()}.</p>
-              <a className="link-arrow" href="/plantillas-canva">Ver plantillas <span aria-hidden="true">→</span></a>
+              <h4 id="v-redes">Hecho para tu negocio</h4>
+              <p>Posts, historias y menús con tus colores y tu forma de hablar. Nada de plantillas que usa cualquiera.</p>
+              <a className="link-arrow" href="/diseno-para-redes">Ver diseño para redes <span aria-hidden="true">→</span></a>
             </div>
             <div>
-              <h4 id="v-redes">Diseño para redes</h4>
-              <p>Posts, historias y menús con tus colores, editables en Canva.</p>
-              <a className="link-arrow" href="/diseno-para-redes">Ver diseño para redes <span aria-hidden="true">→</span></a>
+              <h4>Una sola identidad</h4>
+              <p>Tus redes, tu página y tus mensajes de WhatsApp se ven y suenan igual.</p>
             </div>
           </div>
         </div>
@@ -131,7 +130,6 @@ export default function Vitrinas() {
           {REEL.map((n) => (
             <li key={n}><img src={img(n)} srcSet={imgSet(n)} sizes="(min-width: 900px) 260px, 56vw" alt="" width="720" height="720" loading="lazy" decoding="async" /></li>
           ))}
-          <li className="reel__kit"><img src={kitImg('belleza')} srcSet={kitSet('belleza')} sizes="(min-width: 900px) 260px, 56vw" alt="Kit para salones de belleza: 6 posts y 4 historias" width="900" height="900" loading="lazy" decoding="async" /></li>
         </ul>
       </section>
 
