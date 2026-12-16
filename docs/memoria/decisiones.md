@@ -255,3 +255,15 @@ Cada decisión importante, con su evidencia. Ninguna tiene todavía un resultado
   - `whatsapp.md` con los mensajes automáticos.
   - `tests/veinte-puntos.mjs`.
 - **Validación:** `npm test`, 364 comprobaciones en verde (6 suites). Lighthouse móvil: inicio 98/100/100/100 (LCP 2,0 s) y /paginas-web 98/100/100/100 (LCP 1,9 s). Se quitó la opacidad de la animación de entrada: Lighthouse medía el texto a medio aparecer y marcaba un contraste insuficiente.
+
+### D26 · Tienda de ejemplo del kit para vender por WhatsApp
+- **Problema:** el estudio de mercado del 16 dic 2026 eligió el "kit para vender por WhatsApp" como la idea para construir ya. Juanes pidió desarrollarlo juntos ("código, funciones…").
+- **Evidencia:** *Inferido* del estudio: los negocios pequeños de Bogotá venden por WhatsApp y responden las mismas preguntas en cada chat (precio, total, domicilio, cómo pagar). Bre-B ya tiene llaves para personas y comercios. *Hipótesis* por validar con clientes reales: una tienda que arma el pedido reduce los mensajes de ida y vuelta.
+- **Decisión:**
+  - Una página demostrativa, `/demo-tienda`, con un negocio inventado (Dulce Esquina) y marcada "Ejemplo ilustrativo" arriba. Los precios, los productos y la llave `@dulceesquina` son de muestra.
+  - Sin servidor ni pagos: el pedido sale como texto en un enlace `wa.me`. En la demo llega al WhatsApp de Forja, con una línea que dice que es una prueba.
+  - `noindex`, fuera del sitemap y sin enlace desde el menú hasta que Juanes la apruebe.
+  - Sin fotos inventadas: el catálogo es una lista con precio y cantidad. Las fotos se agregan con cada cliente real.
+- **Cambio:** `demo-tienda.html`, `src/entries/demo-tienda.tsx`, `src/pages/DemoTienda.tsx`, estilos al final de `src/index.css`, registro en `vite.config.ts` y `src/entry-server.tsx`, `tests/demo-tienda.mjs` y `/demo-tienda` en `tests/accesibilidad.mjs`.
+- **Seguridad:** lo que escribe el visitante solo se muestra como texto de React y se codifica con `encodeURIComponent` (`waLink`). Campos con `maxLength`. El portapapeles se usa solo al pulsar "Copiar llave" y, si el navegador no deja, se pide copiar a mano.
+- **Pendiente:** decidir el precio del kit, si la demo se enlaza desde `/apps` y si el mensaje de prueba debe llegar a otro número.
