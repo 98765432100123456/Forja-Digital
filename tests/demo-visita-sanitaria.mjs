@@ -55,7 +55,7 @@ for (const w of [390, 1280]) {
 
   // Plan por WhatsApp
   const enlace = p.locator('a', { hasText: 'Enviar el plan por WhatsApp' });
-  const texto = decodeURIComponent(new URL(await enlace.getAttribute('href')).searchParams.get('text') || '');
+  const texto = new URL(await enlace.getAttribute('href')).searchParams.get('text') || ''; // searchParams ya decodifica; el texto lleva %
   ok(texto.includes('Resultado: Riesgo alto (91% de 17 puntos)') && texto.includes('1. [Crítico]') && texto.includes('No reemplaza la visita'), `${w}px: el plan por WhatsApp lleva resultado, críticos y aviso`);
   ok((await enlace.getAttribute('data-no-lead')) !== null, `${w}px: el plan no se mide como contacto con Forja`);
 
