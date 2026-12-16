@@ -1291,3 +1291,30 @@ button { font: inherit; color: inherit; }
   .cv { position: absolute; inset: 0 auto auto 0; width: 100%; max-width: none; margin: 0; padding: 0; border: 0; }
   .cv__vacia { display: none; }
 }
+
+/* ---------- Aviso de facturación electrónica de ejemplo (D30) ---------- */
+.factura__monto { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--s-2); }
+.factura__monto span { font-weight: 700; color: var(--hierro); }
+.factura__monto input { font-variant-numeric: tabular-nums; }
+.factura__pregunta { border: 0; margin: var(--s-4) 0 0; padding: 0; min-width: 0; }
+.factura__pregunta legend { padding: 0; font-weight: 600; font-size: var(--t-s); }
+.factura__opciones { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 26rem; }
+.factura__opciones input:checked + span { background: var(--grafito); border-color: var(--grafito); color: var(--blanco); }
+.factura__estado--bien { border-color: var(--exito); }
+.factura__estado--bien .visita__nivel-titulo { color: var(--exito); }
+.factura__estado--cerca { border-color: var(--aviso); }
+.factura__estado--cerca .visita__nivel-titulo { color: var(--aviso); }
+.factura__estado--pasado { border-color: var(--error); }
+.factura__estado--pasado .visita__nivel-titulo { color: var(--error); }
+.factura__medidas { list-style: none; margin-top: var(--s-5); display: grid; gap: var(--s-4); }
+.factura__medida-nombre { display: flex; justify-content: space-between; gap: var(--s-3); font-size: var(--t-s); font-weight: 600; }
+.factura__medida-nombre strong { font-variant-numeric: tabular-nums; }
+.factura__medida .visita__barra { margin-top: var(--s-2); }
+.factura__medida .empleo__cuenta { margin-top: var(--s-1); font-variant-numeric: tabular-nums; }
+.factura__medida--cerca .visita__barra span { background: var(--aviso); }
+.factura__medida--pasa .visita__barra span { background: var(--error); }
+.factura__medida--pasa strong { color: var(--error); }
+.factura__proyeccion, .factura__nota { margin-top: var(--s-5); font-size: var(--t-s); }
+.factura__nota { padding: var(--s-3) var(--s-4); background: var(--acero); border-radius: var(--r-m); }
+.factura__condiciones { color: var(--error); }
+@media (min-width: 960px) { .factura .pedido { max-height: calc(100vh - var(--s-8) - var(--s-8)); overflow-y: auto; } }
