@@ -1243,3 +1243,51 @@ button { font: inherit; color: inherit; }
   .visita .pedido { max-height: calc(100vh - var(--s-8) - var(--s-8)); overflow-y: auto; }
 }
 @media (prefers-reduced-motion: reduce) { .respuesta span, .visita__barra span { transition: none; } }
+
+/* ---------- Hoja de vida de ejemplo para primer empleo (D29) ---------- */
+.empleo__grupo { border: 0; margin: 0; padding: 0; min-width: 0; }
+.empleo__grupo + .empleo__grupo { margin-top: var(--s-7); }
+.empleo__grupo legend { padding: 0; }
+.empleo__campos { display: grid; gap: var(--s-4); margin-top: var(--s-4); }
+@media (min-width: 640px) { .empleo__campos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.empleo__perfil { margin-top: var(--s-4); }
+.empleo__cuenta, .empleo__ayuda { font-size: var(--t-xs); color: var(--hierro); }
+.empleo__ayuda { margin-top: var(--s-3); }
+.empleo__proyectos { list-style: none; margin: var(--s-4) 0; display: grid; gap: var(--s-5); }
+.empleo__proyecto { display: grid; gap: var(--s-4); padding: var(--s-5); background: var(--blanco); border: 1px solid var(--linea); border-radius: var(--r-m); }
+.empleo__proyecto .empleo__campos { margin-top: 0; }
+.empleo__proyecto .movimiento__borrar { justify-self: start; padding: 0; }
+.empleo__h3 { font-weight: 700; }
+.empleo__puntaje { margin-top: var(--s-3); font-size: var(--t-m); font-variant-numeric: tabular-nums; }
+.empleo__consejos { list-style: none; margin-top: var(--s-4); display: grid; gap: var(--s-3); font-size: var(--t-s); }
+.empleo__consejo { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: var(--s-2); align-items: start; color: var(--grafito); }
+.empleo__consejo::before { content: ''; width: 10px; height: 10px; margin: 6px 3px 0; border: 2px solid var(--hierro); border-radius: 50%; }
+.empleo__consejo--ok { color: var(--hierro); }
+.empleo__consejo--ok::before { display: none; }
+.empleo__consejo--ok svg { margin-top: 3px; color: var(--exito); }
+.empleo__pdf { margin-top: var(--s-6); }
+.empleo__vista { margin-top: var(--s-8); }
+.cv {
+  max-width: 820px; margin-top: var(--s-4); padding: var(--s-7) var(--s-6); background: var(--blanco);
+  border: 1px solid var(--linea); border-radius: var(--r-s); color: #111; font-size: 0.9375rem; line-height: 1.5;
+}
+.cv__nombre { font-family: var(--f-display); font-size: var(--t-xl); font-weight: 700; line-height: 1.15; overflow-wrap: anywhere; }
+.cv__titular { margin-top: var(--s-1); font-weight: 600; overflow-wrap: anywhere; }
+.cv__contacto { margin-top: var(--s-2); font-size: var(--t-xs); color: var(--hierro); overflow-wrap: anywhere; }
+.cv__seccion { margin-top: var(--s-5); padding-top: var(--s-4); border-top: 1px solid var(--linea); }
+.cv__seccion h3 { font-size: var(--t-xs); font-weight: 700; letter-spacing: 0.02em; color: var(--hierro); }
+.cv__seccion p { margin-top: var(--s-1); overflow-wrap: anywhere; }
+.cv__proyectos { list-style: none; display: grid; gap: var(--s-3); margin-top: var(--s-2); }
+.cv__proyecto span { font-size: var(--t-xs); color: var(--hierro); }
+.cv__enlace a { color: var(--grafito); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.cv__habilidades { list-style: none; display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-2); }
+.cv__habilidades li { padding: 2px var(--s-2); border: 1px solid var(--linea-fuerte); border-radius: var(--r-s); font-size: var(--t-xs); overflow-wrap: anywhere; }
+.cv__vacia { margin-top: var(--s-5); color: var(--hierro); font-size: var(--t-s); }
+@media (min-width: 960px) { .empleo .pedido { max-height: calc(100vh - var(--s-8) - var(--s-8)); overflow-y: auto; } }
+@media print {
+  @page { margin: 14mm; }
+  body * { visibility: hidden !important; }
+  .cv, .cv * { visibility: visible !important; }
+  .cv { position: absolute; inset: 0 auto auto 0; width: 100%; max-width: none; margin: 0; padding: 0; border: 0; }
+  .cv__vacia { display: none; }
+}

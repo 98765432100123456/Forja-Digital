@@ -11,6 +11,7 @@ import Apps from './pages/Apps';
 import DemoTienda from './pages/DemoTienda';
 import DemoCuentas from './pages/DemoCuentas';
 import DemoVisitaSanitaria from './pages/DemoVisitaSanitaria';
+import DemoPrimerEmpleo from './pages/DemoPrimerEmpleo';
 import Reembolsos from './pages/Reembolsos';
 import Cookies from './pages/Cookies';
 import NotFound from './pages/NotFound';
@@ -27,6 +28,7 @@ const PAGES: Record<string, () => ReactNode> = {
   'demo-tienda.html': () => <DemoTienda />,
   'demo-cuentas.html': () => <DemoCuentas />,
   'demo-visita-sanitaria.html': () => <DemoVisitaSanitaria />,
+  'demo-primer-empleo.html': () => <DemoPrimerEmpleo />,
   'reembolsos.html': () => <Reembolsos />,
   'cookies.html': () => <Cookies />,
   'paginas-web.html': () => <Servicio id="paginas-web" />,

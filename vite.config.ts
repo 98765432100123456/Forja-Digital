@@ -18,6 +18,7 @@ export default defineConfig({
         'demo-tienda': resolve(import.meta.dirname, 'demo-tienda.html'),
         'demo-cuentas': resolve(import.meta.dirname, 'demo-cuentas.html'),
         'demo-visita-sanitaria': resolve(import.meta.dirname, 'demo-visita-sanitaria.html'),
+        'demo-primer-empleo': resolve(import.meta.dirname, 'demo-primer-empleo.html'),
         reembolsos: resolve(import.meta.dirname, 'reembolsos.html'),
         cookies: resolve(import.meta.dirname, 'cookies.html'),
         'paginas-web': resolve(import.meta.dirname, 'paginas-web.html'),
