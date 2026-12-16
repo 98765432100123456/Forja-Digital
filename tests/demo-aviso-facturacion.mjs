@@ -26,28 +26,28 @@ for (const w of [390, 1280]) {
   ok(/Escribe tus montos/.test(await res.textContent()), `${w}px: estado vacío honesto`);
 
   // El campo de monto da formato y descarta letras
-  await p.getByLabel('Ventas de 2026 hasta ahora').fill('abc50000000');
-  ok((await p.getByLabel('Ventas de 2026 hasta ahora').inputValue()) === '50.000.000', `${w}px: el monto se escribe con puntos y sin letras`);
+  await p.getByRole('textbox', { name: 'Ventas de 2026 hasta ahora' }).fill('abc50000000');
+  ok((await p.getByRole('textbox', { name: 'Ventas de 2026 hasta ahora' }).inputValue()) === '50.000.000', `${w}px: el monto se escribe con puntos y sin letras`);
   ok(/27%/.test(await medida('ventas2026').textContent()) && (await titulo()) === 'Por ahora sigues como no responsable de IVA', `${w}px: $50 millones son 27% y sigue como no responsable`);
 
   // Cerca: 80% o más
-  await p.getByLabel('Ventas de 2026 hasta ahora').fill('150000000');
+  await p.getByRole('textbox', { name: 'Ventas de 2026 hasta ahora' }).fill('150000000');
   await p.getByLabel('Esas ventas van hasta').selectOption('11');
   ok(/82%/.test(await medida('ventas2026').textContent()) && (await titulo()) === 'Estás cerca del tope', `${w}px: $150 millones son 82% y avisa que está cerca`);
   ok(/\$163\.636\.364/.test(await p.locator('.factura__proyeccion').textContent()), `${w}px: proyecta el cierre del año a ese ritmo`);
 
   // Proyección que pasa el tope aunque hoy esté lejos
-  await p.getByLabel('Ventas de 2026 hasta ahora').fill('100000000');
+  await p.getByRole('textbox', { name: 'Ventas de 2026 hasta ahora' }).fill('100000000');
   await p.getByLabel('Esas ventas van hasta').selectOption('5');
   ok((await titulo()) === 'Estás cerca del tope' && /por encima del tope/.test(await p.locator('.factura__proyeccion').textContent()), `${w}px: al ritmo de mayo pasaría el tope y avisa`);
 
   // Pasa el tope
-  await p.getByLabel('Ventas de 2026 hasta ahora').fill('183309000');
+  await p.getByRole('textbox', { name: 'Ventas de 2026 hasta ahora' }).fill('183309000');
   ok((await titulo()) === 'Ya te toca facturar electrónicamente' && /100%/.test(await medida('ventas2026').textContent()), `${w}px: en el tope exacto ya le toca facturar`);
   ok(/servicio gratuito/.test(await res.textContent()), `${w}px: muestra qué hacer`);
 
   // Una condición sola también obliga
-  await p.getByLabel('Ventas de 2026 hasta ahora').fill('1000000');
+  await p.getByRole('textbox', { name: 'Ventas de 2026 hasta ahora' }).fill('1000000');
   await p.getByRole('radio', { name: 'Más de uno' }).check();
   ok((await titulo()) === 'Ya te toca facturar electrónicamente' && /más de un local/.test(await res.textContent()), `${w}px: tener más de un local también obliga`);
   await p.getByRole('radio', { name: 'Uno o ninguno' }).check();
@@ -58,7 +58,7 @@ for (const w of [390, 1280]) {
 
   // Se guarda en el navegador
   await p.reload({ waitUntil: 'load' }); await p.waitForTimeout(400);
-  ok((await p.getByLabel('Ventas de 2026 hasta ahora').inputValue()) === '1.000.000' && /En el Régimen Simple/.test(await res.textContent()), `${w}px: al recargar siguen los datos`);
+  ok((await p.getByRole('textbox', { name: 'Ventas de 2026 hasta ahora' }).inputValue()) === '1.000.000' && /En el Régimen Simple/.test(await res.textContent()), `${w}px: al recargar siguen los datos`);
 
   // Ejemplo y borrar
   await p.getByRole('button', { name: 'Ver un ejemplo' }).click();
@@ -73,7 +73,7 @@ for (const w of [390, 1280]) {
   await p.evaluate((k) => localStorage.setItem(k, '{"ventas2026":12,"mes":40,"establecimientos":"<b>x</b>","simple":"tal vez","contrato":"99x"}'), KEY);
   logs.length = 0;
   await p.reload({ waitUntil: 'load' }); await p.waitForTimeout(400);
-  ok((await p.getByLabel('Ventas de 2026 hasta ahora').inputValue()) === '' && (await p.getByLabel('Contrato más grande de 2026').inputValue()) === '99' && logs.length === 0, `${w}px: limpia datos guardados inválidos sin errores`);
+  ok((await p.getByRole('textbox', { name: 'Ventas de 2026 hasta ahora' }).inputValue()) === '' && (await p.getByRole('textbox', { name: 'Contrato más grande de 2026' }).inputValue()) === '99' && logs.length === 0, `${w}px: limpia datos guardados inválidos sin errores`);
   await ctx.close();
 }
 await b.close();
