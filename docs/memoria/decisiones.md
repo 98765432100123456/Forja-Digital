@@ -290,3 +290,14 @@ Cada decisión importante, con su evidencia. Ninguna tiene todavía un resultado
   - Aviso visible: ejemplo ilustrativo, no es herramienta oficial, la visita y la lista oficial son gratis. Guardado solo en `localStorage` (`forja:demo-visita:v1`), leído después de montar y validado. `noindex`, fuera del sitemap y del menú.
 - **Cambio:** `demo-visita-sanitaria.html`, `src/entries/demo-visita-sanitaria.tsx`, `src/pages/DemoVisitaSanitaria.tsx`, estilos al final de `src/index.css`, registro en `vite.config.ts` y `src/entry-server.tsx`, `tests/demo-visita-sanitaria.mjs` y la página en `tests/accesibilidad.mjs`.
 - **Pendiente:** listas por tipo de negocio (panadería, cafetería, estética), validar los puntos con la lista oficial completa y con un asesor real, y decidir a quién se vende (dueño o asesor).
+
+### D29 · Hoja de vida de ejemplo para primer empleo
+- **Problema:** el estudio de mercado del 16 dic 2026 encontró que 70,2% de los jóvenes nombra la falta de experiencia como su principal barrera, y solo 11,8% de las empresas contrata sin experiencia. Juanes pidió seguir armando prototipos, con foco en jóvenes.
+- **Evidencia:** las herramientas que se usan hoy son plantillas genéricas (Canva gratis) o planes pagos de afuera (Kickresume, desde USD 8 al mes). elempleo.com vende una membresía de $35.000 por tres meses con asesoría grupal. *Hipótesis* por validar: una hoja de vida armada con proyectos, con consejos que se ajustan a lo escrito, le sirve más a quien no tiene experiencia que una plantilla bonita.
+- **Decisión:**
+  - Página demostrativa `/demo-primer-empleo`: datos, perfil, hasta 4 proyectos (qué hiciste y qué cambió), habilidades separadas por coma, formación e idiomas.
+  - Siete consejos que se marcan solos (contacto, perfil de 120 a 450 caracteres, 2 proyectos, resultado en cada uno, un número, 5 habilidades, formación). Vista previa en vivo y PDF con `window.print()` y estilos de impresión que dejan visible solo la hoja.
+  - Los enlaces de proyectos solo se vuelven enlace si empiezan por `https://`. Aviso de no poner documento ni dirección.
+  - Guardado solo en `localStorage` (`forja:demo-primer-empleo:v1`), leído después de montar y limpiado campo por campo. La analítica solo cuenta el clic de PDF, nunca el contenido. `noindex`, fuera del sitemap y del menú.
+- **Cambio:** `demo-primer-empleo.html`, `src/entries/demo-primer-empleo.tsx`, `src/pages/DemoPrimerEmpleo.tsx`, estilos al final de `src/index.css`, registro en `vite.config.ts` y `src/entry-server.tsx`, `tests/demo-primer-empleo.mjs` y la página en `tests/accesibilidad.mjs`.
+- **Pendiente:** probarla con 5 estudiantes reales, decidir si se vende a colegios, universidades o fundaciones, y si una versión real ajusta los consejos a una vacante pegada por la persona.
