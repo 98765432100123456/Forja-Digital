@@ -24,8 +24,8 @@ for (const w of [390, 1280]) {
   ok((await p.locator('.visita__punto').count()) === TOTAL, `${w}px: muestra los ${TOTAL} puntos`);
   ok(/Responde los puntos/.test(await p.locator('.visita__resultado').textContent()), `${w}px: estado vacío honesto`);
 
-  const punto = (t) => p.locator('.visita__punto').filter({ hasText: t });
-  const responder = (t, o) => punto(t).getByRole('radio', { name: o }).check();
+  const punto = (id) => p.locator(`.visita__punto[data-punto="${id}"]`);
+  const responder = (t, o) => punto(t).getByRole('radio', { name: o, exact: true }).check();
   const porcentaje = async () => (await p.locator('.visita__porcentaje').textContent()).trim();
   const nivel = async () => (await p.locator('.visita__nivel-titulo').textContent()).trim();
 
@@ -34,21 +34,21 @@ for (const w of [390, 1280]) {
   ok((await porcentaje()) === '100%' && /resultado parcial/.test(await p.locator('.visita__nivel').textContent()), `${w}px: con una respuesta avisa que es parcial`);
 
   // Todo cumple: listo para pedir la visita
-  for (const r of await p.getByRole('radio', { name: 'Cumplo' }).all()) await r.check();
+  for (const r of await p.getByRole('radio', { name: 'Cumplo', exact: true }).all()) await r.check();
   ok((await porcentaje()) === '100%' && (await nivel()) === 'Listo para pedir la visita', `${w}px: todo cumple da "Listo para pedir la visita"`);
   ok((await p.locator('.visita__plan').count()) === 0, `${w}px: sin pendientes no hay plan`);
   ok((await p.getByRole('progressbar').getAttribute('aria-valuenow')) === '100', `${w}px: la barra anuncia el 100%`);
 
   // Un punto a medias: 17,5 de 18 = 97% y "Casi listo"
-  await responder('Usan uniforme', 'A medias');
+  await responder('uniforme', 'A medias');
   ok((await porcentaje()) === '97%' && (await nivel()) === 'Casi listo', `${w}px: un punto a medias da 97% y "Casi listo"`);
 
   // No aplica sale de la cuenta: 16,5 de 17 = 97%
-  await responder('Anoto cuándo se limpia', 'No aplica');
+  await responder('registros', 'No aplica');
   ok((await porcentaje()) === '97%' && /Respondiste 18 de 18/.test(await p.locator('.visita__progreso').textContent()), `${w}px: "No aplica" no cuenta en el porcentaje`);
 
   // Un punto crítico sin cumplir manda a riesgo alto aunque el porcentaje sea alto, y va primero en el plan
-  await responder('alcantarillado', 'No cumplo');
+  await responder('agua', 'No cumplo');
   ok((await nivel()) === 'Riesgo alto' && (await porcentaje()) === '91%', `${w}px: un crítico sin cumplir da "Riesgo alto" con 91%`);
   const plan = p.locator('.visita__plan li');
   ok((await plan.count()) === 2 && /^Crítico/.test((await plan.first().textContent()).trim()) && /agua potable/.test(await plan.first().textContent()), `${w}px: el crítico va primero en el plan`);

@@ -202,7 +202,7 @@ export default function DemoVisitaSanitaria() {
                   <h2 id={`${uid}-${b.id}`} className="demo__h2">{b.titulo}</h2>
                   <ol className="visita__lista">
                     {b.puntos.map((p) => (
-                      <li key={p.id} className="visita__punto">
+                      <li key={p.id} className="visita__punto" data-punto={p.id}>
                         <fieldset>
                           <legend>
                             {p.critico && <span className="visita__critico">Crítico</span>}
