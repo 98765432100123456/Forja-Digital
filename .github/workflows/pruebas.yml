@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   pruebas:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # ubuntu-latest pasó a 26.04 y Playwright aún no instala Chromium ahí (16 dic 2026)
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
