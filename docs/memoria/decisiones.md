@@ -279,3 +279,14 @@ Cada decisión importante, con su evidencia. Ninguna tiene todavía un resultado
   - `noindex`, fuera del sitemap y del menú. La tienda de ejemplo enlaza a esta página.
 - **Cambio:** `demo-cuentas.html`, `src/entries/demo-cuentas.tsx`, `src/pages/DemoCuentas.tsx`, `src/demo/dulceEsquina.ts`, estilos al final de `src/index.css`, `src/analytics.ts` (`data-no-lead`), registro en `vite.config.ts` y `src/entry-server.tsx`, `tests/demo-cuentas.mjs` y `/demo-cuentas` en `tests/accesibilidad.mjs`.
 - **Pendiente:** decidir si va dentro del mismo kit o como producto aparte, el precio, y si una versión real necesita cuentas en la nube para usarla en dos celulares.
+
+### D28 · Autoevaluación de ejemplo para la visita sanitaria
+- **Problema:** el estudio de mercado del 16 dic 2026 encontró que la mayoría de negocios de comida en Bogotá no pasa la visita sanitaria a la primera. En 2025, 26% salió favorable y 61,3% favorable con requerimientos (SaluData). La lista oficial de autorregulación es Cumplo/No cumplo, no da puntaje y pide cumplir el 100% antes de pedir la visita. Juanes pidió seguir armando prototipos.
+- **Evidencia:** requisitos que publica la Alcaldía para restaurantes (bogota.gov.co, 26 jun 2025; Ley 9 de 1979 y Resolución 2674 de 2013). No se encontraron apps privadas ni precios de asesores. *Hipótesis* por validar: un porcentaje con puntos críticos y un plan en orden ayuda al dueño a prepararse y a asesores a vender acompañamiento.
+- **Decisión:**
+  - Página demostrativa `/demo-visita-sanitaria` con 18 puntos en cinco bloques. Respuestas Cumplo, A medias, No cumplo o No aplica (1, 0,5, 0 o fuera de la cuenta), como el proyecto de bienestar animal de Juanes, sin usar su nombre ni su marca.
+  - Cinco puntos críticos (plan de saneamiento, certificado médico, agua potable y alcantarillado, lavado de manos, temperatura de almacenamiento). Si uno no se cumple del todo, el nivel es "Riesgo alto" aunque el porcentaje sea alto. "Listo para pedir la visita" exige el 100% con todo respondido.
+  - Plan de trabajo con los críticos primero, aviso de vencimiento del certificado médico (un año, Res. 2674) y plan por WhatsApp sin destinatario con `data-no-lead`.
+  - Aviso visible: ejemplo ilustrativo, no es herramienta oficial, la visita y la lista oficial son gratis. Guardado solo en `localStorage` (`forja:demo-visita:v1`), leído después de montar y validado. `noindex`, fuera del sitemap y del menú.
+- **Cambio:** `demo-visita-sanitaria.html`, `src/entries/demo-visita-sanitaria.tsx`, `src/pages/DemoVisitaSanitaria.tsx`, estilos al final de `src/index.css`, registro en `vite.config.ts` y `src/entry-server.tsx`, `tests/demo-visita-sanitaria.mjs` y la página en `tests/accesibilidad.mjs`.
+- **Pendiente:** listas por tipo de negocio (panadería, cafetería, estética), validar los puntos con la lista oficial completa y con un asesor real, y decidir a quién se vende (dueño o asesor).

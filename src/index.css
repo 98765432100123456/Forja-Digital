@@ -1190,3 +1190,56 @@ button { font: inherit; color: inherit; }
 .cuentas__ctas { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-6); }
 .demo__extra { max-width: 40rem; margin-top: var(--s-5); font-size: var(--t-s); color: var(--hierro); }
 .demo__extra a { color: var(--grafito); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---------- Autoevaluación de ejemplo para la visita sanitaria (D28) ---------- */
+.visita__fuente { max-width: 40rem; margin-top: var(--s-3); font-size: var(--t-s); color: var(--hierro); }
+.visita__fuente a { color: var(--grafito); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.visita__bloque + .visita__bloque { margin-top: var(--s-7); }
+.visita__lista { list-style: none; margin-top: var(--s-4); border-top: 1px solid var(--linea); }
+.visita__punto { padding: var(--s-4) 0; border-bottom: 1px solid var(--linea); }
+.visita__punto fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.visita__punto legend { padding: 0; font-weight: 600; line-height: 1.45; overflow-wrap: anywhere; }
+.visita__critico {
+  display: inline-block; margin-right: var(--s-2); padding: 0 var(--s-2); border: 1px solid var(--error);
+  border-radius: var(--r-s); font-size: var(--t-xs); font-weight: 700; color: var(--error); line-height: 1.6; vertical-align: 1px;
+}
+.respuestas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2); margin-top: var(--s-3); }
+@media (min-width: 560px) { .respuestas { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.respuesta { position: relative; }
+.respuesta input { position: absolute; z-index: 1; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.respuesta span {
+  display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 var(--s-3);
+  border: 1px solid var(--linea-fuerte); border-radius: var(--r-m); background: var(--blanco);
+  font-size: var(--t-s); font-weight: 600; text-align: center; color: var(--grafito);
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+.respuesta input:hover + span { border-color: var(--grafito); }
+.respuesta input:focus-visible + span { outline: 3px solid var(--grafito); outline-offset: 2px; }
+.respuesta--cumple input:checked + span { background: var(--exito); border-color: var(--exito); color: var(--blanco); }
+.respuesta--parcial input:checked + span { background: var(--aviso); border-color: var(--aviso); color: var(--blanco); }
+.respuesta--no input:checked + span { background: var(--error); border-color: var(--error); color: var(--blanco); }
+.respuesta--na input:checked + span { background: var(--grafito); border-color: var(--grafito); color: var(--blanco); }
+.visita__vence { margin-top: var(--s-3); font-size: var(--t-s); color: var(--hierro); min-height: 1.5em; }
+.visita__vence--mal { color: var(--error); }
+.visita__vence--pronto { color: var(--aviso); }
+.visita__progreso { margin-top: var(--s-2); font-size: var(--t-s); color: var(--hierro); }
+.visita__barra { height: 8px; margin-top: var(--s-3); background: var(--acero); border-radius: 999px; overflow: hidden; }
+.visita__barra span { display: block; height: 100%; background: var(--grafito); transition: width 240ms ease; }
+.visita__nivel { margin-top: var(--s-5); padding-left: var(--s-4); border-left: 4px solid var(--hierro); }
+.visita__nivel--listo { border-color: var(--exito); }
+.visita__nivel--casi, .visita__nivel--pendientes { border-color: var(--aviso); }
+.visita__nivel--riesgo { border-color: var(--error); }
+.visita__porcentaje { font-family: var(--f-display); font-size: var(--t-2xl); font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.visita__nivel-titulo { margin-top: var(--s-1); font-weight: 700; }
+.visita__nivel--listo .visita__nivel-titulo { color: var(--exito); }
+.visita__nivel--riesgo .visita__nivel-titulo { color: var(--error); }
+.visita__nivel-texto { margin-top: var(--s-1); font-size: var(--t-s); color: var(--hierro); }
+.visita__h3 { margin-top: var(--s-6); font-size: var(--t-m); font-weight: 700; }
+.visita__plan { margin-top: var(--s-3); padding-left: 1.25rem; display: grid; gap: var(--s-3); font-size: var(--t-s); }
+.visita__plan li { overflow-wrap: anywhere; }
+.visita__enviar { margin-top: var(--s-6); }
+.visita__acciones { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-4); }
+@media (min-width: 960px) {
+  .visita .pedido { max-height: calc(100vh - var(--s-8) - var(--s-8)); overflow-y: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .respuesta span, .visita__barra span { transition: none; } }

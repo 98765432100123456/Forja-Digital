@@ -10,6 +10,7 @@ import Plantillas from './pages/Plantillas';
 import Apps from './pages/Apps';
 import DemoTienda from './pages/DemoTienda';
 import DemoCuentas from './pages/DemoCuentas';
+import DemoVisitaSanitaria from './pages/DemoVisitaSanitaria';
 import Reembolsos from './pages/Reembolsos';
 import Cookies from './pages/Cookies';
 import NotFound from './pages/NotFound';
@@ -25,6 +26,7 @@ const PAGES: Record<string, () => ReactNode> = {
   'apps.html': () => <Apps />,
   'demo-tienda.html': () => <DemoTienda />,
   'demo-cuentas.html': () => <DemoCuentas />,
+  'demo-visita-sanitaria.html': () => <DemoVisitaSanitaria />,
   'reembolsos.html': () => <Reembolsos />,
   'cookies.html': () => <Cookies />,
   'paginas-web.html': () => <Servicio id="paginas-web" />,
