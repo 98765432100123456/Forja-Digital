@@ -4,7 +4,7 @@ import { BASE as B, ok, done } from './lib.mjs';
 
 const b = await chromium.launch();
 for (const w of [390, 1280]) {
-  const ctx = await b.newContext({ viewport: { width: w, height: 860 }, permissions: ['clipboard-read', 'clipboard-write'] });
+  const ctx = await b.newContext({ viewport: { width: w, height: 860 }, permissions: ['clipboard-read', 'clipboard-write'], reducedMotion: 'reduce' });
   await ctx.addInitScript(() => { try { localStorage.setItem('forja:cookies', 'denied'); } catch { /* sin almacenamiento */ } });
   await ctx.route(/wa\.me|whatsapp/, (r) => r.fulfill({ status: 200, body: 'wa' }));
   const p = await ctx.newPage();
@@ -44,7 +44,7 @@ for (const w of [390, 1280]) {
   ok((await pedido.locator('b').count()) === 0, `${w}px: lo escrito no se interpreta como HTML`);
 
   // Recoger: quita el domicilio del total
-  await pedido.getByText('Paso a recogerlo').click();
+  await pedido.getByRole('radio', { name: 'Paso a recogerlo' }).check();
   ok(/\$41\.000/.test(await pedido.locator('.pedido__total').textContent()), `${w}px: al recoger el total baja a $41.000`);
 
   // Llave Bre-B
