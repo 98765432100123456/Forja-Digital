@@ -1130,3 +1130,63 @@ button { font: inherit; color: inherit; }
 .demo__incluye { max-width: 40rem; }
 .demo__cta { margin-top: var(--s-6); }
 @media (prefers-reduced-motion: reduce) { .stepper button:active:not(:disabled) { transform: none; } }
+
+/* ---------- Cuentas del día de ejemplo (D27) ---------- */
+.cuentas__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--s-5); }
+.cuentas__acciones, .cuentas__confirmar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); }
+.cuentas__peligro { color: var(--error); border-color: var(--error); }
+.cuentas__peligro:hover { border-color: var(--error); background: #fdf1f0; }
+.cuentas__resumen {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin-top: var(--s-6);
+  background: var(--linea); border: 1px solid var(--linea); border-radius: var(--r-l); overflow: hidden;
+}
+.cuentas__resumen div { padding: var(--s-4) var(--s-5); background: var(--blanco); }
+.cuentas__resumen dt { font-size: var(--t-xs); font-weight: 600; color: var(--hierro); }
+.cuentas__resumen dd {
+  margin: var(--s-1) 0 0; font-family: var(--f-display); font-weight: 700; font-size: var(--t-l);
+  font-variant-numeric: tabular-nums; letter-spacing: -0.02em; overflow-wrap: anywhere;
+}
+.cuentas__queda { box-shadow: inset 0 -4px 0 var(--forja); }
+@media (min-width: 760px) {
+  .cuentas__resumen { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .cuentas__resumen dd { font-size: var(--t-xl); }
+}
+.cuentas__principal, .cuentas__lateral { display: grid; gap: var(--s-6); align-content: start; }
+@media (min-width: 960px) {
+  .cuentas__layout { grid-template-columns: minmax(0, 1fr) minmax(0, 400px); }
+  .cuentas .pedido { position: static; }
+}
+.cuentas__rapida { margin-top: var(--s-5); }
+.cuentas__rapida-titulo { font-size: var(--t-s); font-weight: 700; }
+.cuentas__rapida .demo__filtros { margin-top: var(--s-2); }
+.cuentas__precio { margin-left: var(--s-1); font-weight: 400; color: var(--hierro); font-variant-numeric: tabular-nums; }
+.cuentas__anotar { margin-top: var(--s-6); }
+.movimientos { list-style: none; margin-top: var(--s-4); border-top: 1px solid var(--linea); }
+.movimiento {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'info monto' 'info borrar';
+  align-items: center; gap: var(--s-1) var(--s-4); padding: var(--s-3) 0; border-bottom: 1px solid var(--linea);
+}
+.movimiento__info { grid-area: info; }
+.movimiento__concepto { font-weight: 600; overflow-wrap: anywhere; }
+.movimiento__meta { margin-top: 2px; font-size: var(--t-xs); color: var(--hierro); overflow-wrap: anywhere; }
+.movimiento__monto { grid-area: monto; justify-self: end; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.movimiento--gasto .movimiento__monto { color: var(--error); }
+.movimiento__borrar {
+  grid-area: borrar; justify-self: end; min-height: 44px; min-width: 44px; padding: 0 var(--s-2);
+  background: none; border: 0; font: inherit; font-size: var(--t-xs); color: var(--hierro);
+  text-decoration: underline; text-underline-offset: 4px; cursor: pointer;
+}
+.movimiento__borrar:hover { color: var(--grafito); }
+.fiados { list-style: none; margin-top: var(--s-4); display: grid; gap: var(--s-4); }
+.fiado { padding-bottom: var(--s-4); border-bottom: 1px solid var(--linea); }
+.fiado:last-child { padding-bottom: 0; border-bottom: 0; }
+.fiado__nombre { display: flex; justify-content: space-between; gap: var(--s-4); font-weight: 700; overflow-wrap: anywhere; }
+.fiado__acciones { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1) var(--s-2); margin-top: var(--s-2); }
+.cuentas__caja { margin: var(--s-5) 0; }
+.cuentas__caja dt { max-width: 16rem; }
+.cuentas__diferencia { min-height: 1.5em; margin: var(--s-2) 0 var(--s-5); font-size: var(--t-s); color: var(--hierro); }
+.cuentas__diferencia--ok { color: var(--exito); font-weight: 700; }
+.cuentas__diferencia--alerta { color: var(--aviso); font-weight: 700; }
+.cuentas__ctas { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-6); }
+.demo__extra { max-width: 40rem; margin-top: var(--s-5); font-size: var(--t-s); color: var(--hierro); }
+.demo__extra a { color: var(--grafito); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }

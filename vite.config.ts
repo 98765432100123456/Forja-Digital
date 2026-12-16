@@ -16,6 +16,7 @@ export default defineConfig({
         plantillas: resolve(import.meta.dirname, 'plantillas-canva.html'),
         apps: resolve(import.meta.dirname, 'apps.html'),
         'demo-tienda': resolve(import.meta.dirname, 'demo-tienda.html'),
+        'demo-cuentas': resolve(import.meta.dirname, 'demo-cuentas.html'),
         reembolsos: resolve(import.meta.dirname, 'reembolsos.html'),
         cookies: resolve(import.meta.dirname, 'cookies.html'),
         'paginas-web': resolve(import.meta.dirname, 'paginas-web.html'),

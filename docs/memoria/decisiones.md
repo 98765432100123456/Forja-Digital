@@ -267,3 +267,15 @@ Cada decisión importante, con su evidencia. Ninguna tiene todavía un resultado
 - **Cambio:** `demo-tienda.html`, `src/entries/demo-tienda.tsx`, `src/pages/DemoTienda.tsx`, estilos al final de `src/index.css`, registro en `vite.config.ts` y `src/entry-server.tsx`, `tests/demo-tienda.mjs` y `/demo-tienda` en `tests/accesibilidad.mjs`.
 - **Seguridad:** lo que escribe el visitante solo se muestra como texto de React y se codifica con `encodeURIComponent` (`waLink`). Campos con `maxLength`. El portapapeles se usa solo al pulsar "Copiar llave" y, si el navegador no deja, se pide copiar a mano.
 - **Pendiente:** decidir el precio del kit, si la demo se enlaza desde `/apps` y si el mensaje de prueba debe llegar a otro número.
+
+### D27 · Cuentas del día de ejemplo (micro app junto al kit para vender por WhatsApp)
+- **Problema:** el estudio de mercado del 16 dic 2026 puso como primera necesidad llevar las cuentas del negocio desde el celular. Juanes dijo "Ve armando cosas y vamos mirando".
+- **Evidencia:** DANE, Encuesta de Micronegocios 2025 (24 ciudades): 58,2% no lleva registro contable, 83,9% usa celular y solo 17,4% tiene computador. Fenalco (mayo 2026): 85,45% de los tenderos no tiene datáfono. *Hipótesis* por validar con clientes reales: anotar en segundos, ver el fiado y cuadrar la caja reemplaza el cuaderno.
+- **Decisión:**
+  - Página demostrativa `/demo-cuentas` con el mismo negocio inventado de D26 (Dulce Esquina). Los datos del negocio pasan a `src/demo/dulceEsquina.ts` para que las dos demos usen los mismos productos y precios.
+  - Anota ventas (efectivo, Nequi, Bre-B o fiado) y gastos; lleva la lista de fiado con botón "Cobrar" por WhatsApp y registro de pago; cierre de caja con base, efectivo esperado y diferencia; resumen del día por WhatsApp.
+  - Sin servidor: los movimientos se guardan solo en `localStorage` del navegador (clave `forja:demo-cuentas:v1`). Lo guardado se lee después de montar para no romper la hidratación, y cualquier dato inválido se descarta.
+  - Los cobros y el resumen abren WhatsApp sin destinatario (`wa.me/?text=`) y llevan `data-no-lead`, para que la analítica no los cuente como contactos con Forja.
+  - `noindex`, fuera del sitemap y del menú. La tienda de ejemplo enlaza a esta página.
+- **Cambio:** `demo-cuentas.html`, `src/entries/demo-cuentas.tsx`, `src/pages/DemoCuentas.tsx`, `src/demo/dulceEsquina.ts`, estilos al final de `src/index.css`, `src/analytics.ts` (`data-no-lead`), registro en `vite.config.ts` y `src/entry-server.tsx`, `tests/demo-cuentas.mjs` y `/demo-cuentas` en `tests/accesibilidad.mjs`.
+- **Pendiente:** decidir si va dentro del mismo kit o como producto aparte, el precio, y si una versión real necesita cuentas en la nube para usarla en dos celulares.

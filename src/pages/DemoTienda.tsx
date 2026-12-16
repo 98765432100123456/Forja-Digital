@@ -3,6 +3,7 @@ import { BRAND, waLink } from '../config';
 import { track } from '../analytics';
 import { Breadcrumbs } from '../components/Layout';
 import { IconCheck, IconWhatsApp } from '../components/Icons';
+import { PRODUCTOS, TIENDA, cop, type Categoria } from '../demo/dulceEsquina';
 
 /*
  * Demo del "kit para vender por WhatsApp" (D26 en docs/memoria/decisiones.md).
@@ -10,29 +11,6 @@ import { IconCheck, IconWhatsApp } from '../components/Icons';
  * Todo corre en el navegador: no hay servidor, base de datos ni pagos. El pedido sale como texto en un enlace de
  * WhatsApp (React escapa todo lo que escribe el visitante y encodeURIComponent lo codifica en la URL).
  */
-
-type Categoria = 'Tortas' | 'Postres' | 'Para llevar';
-type Producto = { id: string; nombre: string; detalle: string; precio: number; categoria: Categoria };
-
-const TIENDA = {
-  nombre: 'Dulce Esquina',
-  oficio: 'Repostería casera',
-  zona: 'Chapinero y Teusaquillo, Bogotá',
-  horario: 'Martes a domingo, de 10:00 a. m. a 7:00 p. m.',
-  domicilio: 6000,
-  llave: '@dulceesquina',
-};
-
-const PRODUCTOS: Producto[] = [
-  { id: 'zanahoria', nombre: 'Torta de zanahoria', detalle: 'Porción con queso crema', precio: 9000, categoria: 'Tortas' },
-  { id: 'chocolate', nombre: 'Torta de chocolate', detalle: 'Entera, 8 porciones. Pídela con un día de anticipación', precio: 68000, categoria: 'Tortas' },
-  { id: 'cheesecake', nombre: 'Cheesecake de maracuyá', detalle: 'Porción', precio: 11000, categoria: 'Tortas' },
-  { id: 'brownie', nombre: 'Brownie', detalle: 'Con nueces', precio: 6500, categoria: 'Postres' },
-  { id: 'natas', nombre: 'Postre de natas', detalle: 'Vaso de 250 ml', precio: 8500, categoria: 'Postres' },
-  { id: 'galletas', nombre: 'Galletas de avena', detalle: 'Paquete de 6', precio: 12000, categoria: 'Postres' },
-  { id: 'cafe', nombre: 'Café de origen', detalle: 'Bolsa de 250 g, molido', precio: 28000, categoria: 'Para llevar' },
-  { id: 'chocolate-mesa', nombre: 'Chocolate de mesa', detalle: 'Pastilla de 500 g', precio: 14000, categoria: 'Para llevar' },
-];
 
 const CATEGORIAS: ('Todo' | Categoria)[] = ['Todo', 'Tortas', 'Postres', 'Para llevar'];
 
@@ -43,9 +21,6 @@ const PAGOS: { id: Pago; texto: string }[] = [
   { id: 'Nequi', texto: 'Nequi' },
   { id: 'Efectivo', texto: 'Efectivo al recibir' },
 ];
-
-/** Pesos colombianos con punto de miles. Se arma a mano para que el servidor y el navegador escriban lo mismo. */
-const cop = (n: number) => '$' + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 
 const MAX_CANTIDAD = 20;
 const MAX_TEXTO = 120;
@@ -305,6 +280,10 @@ export default function DemoTienda() {
             <li><IconCheck size={16} /> Tu llave Bre-B o tu Nequi con botón para copiar</li>
             <li><IconCheck size={16} /> Zonas de entrega, horario y un enlace para tu bio de Instagram</li>
           </ul>
+          <p className="demo__extra">
+            Y para llevar la plata del día: <a href="/demo-cuentas">mira las cuentas del día de ejemplo</a>, con ventas, fiado y
+            cierre de caja desde el celular.
+          </p>
           <a
             className="btn btn--primary btn--lg demo__cta"
             href={waLink(`Hola ${BRAND.name}, vi la tienda de ejemplo y quiero una para mi negocio`)}

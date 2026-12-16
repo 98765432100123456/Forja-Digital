@@ -9,6 +9,7 @@ import Terminos from './pages/Terminos';
 import Plantillas from './pages/Plantillas';
 import Apps from './pages/Apps';
 import DemoTienda from './pages/DemoTienda';
+import DemoCuentas from './pages/DemoCuentas';
 import Reembolsos from './pages/Reembolsos';
 import Cookies from './pages/Cookies';
 import NotFound from './pages/NotFound';
@@ -23,6 +24,7 @@ const PAGES: Record<string, () => ReactNode> = {
   'plantillas-canva.html': () => <Plantillas />,
   'apps.html': () => <Apps />,
   'demo-tienda.html': () => <DemoTienda />,
+  'demo-cuentas.html': () => <DemoCuentas />,
   'reembolsos.html': () => <Reembolsos />,
   'cookies.html': () => <Cookies />,
   'paginas-web.html': () => <Servicio id="paginas-web" />,

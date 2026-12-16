@@ -61,10 +61,11 @@ function loadGA() {
     document.querySelectorAll<HTMLElement>('main section[id], main [data-seccion]').forEach((el) => io.observe(el));
   }
 
-  // Mide cada clic hacia WhatsApp como un contacto (lead)
+  // Mide cada clic hacia WhatsApp como un contacto (lead). data-no-lead: enlaces de las demos que abren WhatsApp sin
+  // destinatario (cobros y resúmenes de ejemplo); no son contactos con Forja.
   document.addEventListener('click', (e) => {
     const a = (e.target as HTMLElement).closest('a');
-    if (a && a.href.startsWith('https://wa.me/')) {
+    if (a && a.href.startsWith('https://wa.me/') && !a.hasAttribute('data-no-lead')) {
       track('generate_lead', { method: 'whatsapp', label: a.textContent?.trim().slice(0, 60) || '' });
     }
   });
