@@ -53,7 +53,7 @@ for (const w of [390, 1280]) {
   await p.getByRole('radio', { name: 'Uno o ninguno' }).check();
 
   // Régimen Simple
-  await p.locator('fieldset', { hasText: 'Régimen Simple' }).getByRole('radio', { name: 'Sí', exact: true }).check();
+  await p.getByRole('group', { name: '¿Estás en el Régimen Simple de Tributación?' }).getByRole('radio', { name: 'Sí', exact: true }).check();
   ok(/En el Régimen Simple ya debes facturar/.test(await res.textContent()), `${w}px: explica el caso del Régimen Simple`);
 
   // Se guarda en el navegador
