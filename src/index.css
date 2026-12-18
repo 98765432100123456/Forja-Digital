@@ -1318,3 +1318,13 @@ button { font: inherit; color: inherit; }
 .factura__nota { padding: var(--s-3) var(--s-4); background: var(--acero); border-radius: var(--r-m); }
 .factura__condiciones { color: var(--error); }
 @media (min-width: 960px) { .factura .pedido { max-height: calc(100vh - var(--s-8) - var(--s-8)); overflow-y: auto; } }
+
+/* ---------- Cuánto subir los precios en 2027, de ejemplo (D31) ---------- */
+.precios__pct { display: grid; grid-template-columns: minmax(0, 7rem) auto; align-items: center; gap: var(--s-2); }
+.precios__pct span { font-weight: 700; color: var(--hierro); }
+.precios__pct input { font-variant-numeric: tabular-nums; }
+.precios__resumen { margin-top: var(--s-5); font-size: var(--t-s); }
+.precios__resumen strong, .precios__nuevo strong { font-variant-numeric: tabular-nums; }
+.precios__lineas { margin-top: var(--s-4); }
+.precios__nuevo { margin-top: var(--s-3); font-size: var(--t-m); }
+.precios__nuevo strong { font-size: var(--t-l); }

@@ -13,6 +13,7 @@ import DemoCuentas from './pages/DemoCuentas';
 import DemoVisitaSanitaria from './pages/DemoVisitaSanitaria';
 import DemoPrimerEmpleo from './pages/DemoPrimerEmpleo';
 import DemoAvisoFacturacion from './pages/DemoAvisoFacturacion';
+import DemoPrecios2027 from './pages/DemoPrecios2027';
 import Reembolsos from './pages/Reembolsos';
 import Cookies from './pages/Cookies';
 import NotFound from './pages/NotFound';
@@ -31,6 +32,7 @@ const PAGES: Record<string, () => ReactNode> = {
   'demo-visita-sanitaria.html': () => <DemoVisitaSanitaria />,
   'demo-primer-empleo.html': () => <DemoPrimerEmpleo />,
   'demo-aviso-facturacion.html': () => <DemoAvisoFacturacion />,
+  'demo-precios-2027.html': () => <DemoPrecios2027 />,
   'reembolsos.html': () => <Reembolsos />,
   'cookies.html': () => <Cookies />,
   'paginas-web.html': () => <Servicio id="paginas-web" />,
